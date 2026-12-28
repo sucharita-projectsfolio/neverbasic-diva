@@ -75,7 +75,7 @@ export default {
       // Once a day, keep a private snapshot of products, copy and images so a
       // bad code deploy can never leave the store with nothing to restore.
       await maybeAutoBackup(env).catch((error) => console.error("auto_backup_failed", error && error.message));
-      const blocked = guardRequest(request, url);
+      const blocked = guardRequest(request, env, url);
       if (blocked) return withSecurityHeaders(blocked);
       const response = await handleApi(request, env, url);
       return withSecurityHeaders(response);
@@ -121,14 +121,13 @@ const CROSS_SITE_CALLBACKS = ["/api/payu/return", "/api/payu/webhook", "/api/str
 // CSRF guard: every state-changing request must come from our own origin (or from
 // a machine client with no Origin header, e.g. webhooks — those are signature
 // verified separately).
-function guardRequest(request, url) {
+function guardRequest(request, env, url) {
   const method = request.method.toUpperCase();
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") return null;
   if (CROSS_SITE_CALLBACKS.includes(url.pathname)) return null;
   const origin = request.headers.get("origin");
-  // Accept the request's own origin, including the public origin when the API
-  // is reached through a proxy (for example the Vercel storefront rewrite).
-  if (origin && origin !== url.origin && origin !== U.originOf(request)) {
+  // Our own origin, plus official storefronts that proxy /api/* here (Vercel).
+  if (origin && !U.allowedOrigins(request, env).has(origin)) {
     return U.bad("Cross-origin request blocked.", 403);
   }
   const contentType = request.headers.get("content-type") || "";
@@ -404,7 +403,7 @@ async function createOrder(env, request) {
     },
     coupon: coupon ? { code: coupon.code, label: coupon.label, discount: coupon.discount } : null,
     discount: coupon ? coupon.discount : 0,
-    origin: U.originOf(request),
+    origin: U.originOf(request, env),
   };
   const resellerCode = U.clean(body.res, 24);
   let customerId = "";
@@ -437,7 +436,7 @@ async function createOrder(env, request) {
     await db.prepare("UPDATE coupons SET used = used + 1 WHERE id = ?").bind(coupon.couponId).run();
   }
   const order = await db.prepare("SELECT * FROM orders WHERE ref = ?").bind(ref).first();
-  const origin = U.originOf(request);
+  const origin = U.originOf(request, env);
   const payload = await paymentInitiation(env, settings, order, origin, method);
   // Remember the gateway-side order id so a verification callback can never be
   // replayed against a different (more expensive) order reference.
@@ -475,7 +474,7 @@ async function retryPayment(env, ref, request) {
   if (order.status === "paid") return U.json({ ok: true, paid: true, redirect: `/order/${encodeURIComponent(ref)}?pay=success` });
   if (order.status === "refunded" || order.status === "cancelled") return U.bad("This order is closed. Start a new one.");
   const settings = await getSettings(db);
-  const payload = await initiatePayment(env, settings, order, U.originOf(request), U.clean(body.method, 20));
+  const payload = await initiatePayment(env, settings, order, U.originOf(request, env), U.clean(body.method, 20));
   if (payload.gatewayOrderId) {
     await db
       .prepare("UPDATE orders SET gateway_order_id = ?, payment_mode = ?, payu_mode = ? WHERE ref = ?")
@@ -776,7 +775,7 @@ async function payuReturn(request, env, isWebhook = false) {
     reason = status || "failed";
   }
 
-  const target = `${U.originOf(request)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
+  const target = `${U.originOf(request, env)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
   return new Response(null, { status: 303, headers: { location: target, "cache-control": "no-store" } });
 }
 
@@ -1845,7 +1844,7 @@ async function stripeReturn(env, request, url) {
     if (reason) await logEvent(db, order.ref, "verify_failed", `Stripe return: ${reason}`);
   }
 
-  const target = `${U.originOf(request)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
+  const target = `${U.originOf(request, env)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
   return new Response(null, { status: 303, headers: { location: target, "cache-control": "no-store" } });
 }
 
@@ -1930,7 +1929,7 @@ async function paypalReturn(env, request, url) {
     }
   }
 
-  const target = `${U.originOf(request)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
+  const target = `${U.originOf(request, env)}/order/${encodeURIComponent(ref || "")}?pay=${outcome}${reason ? `&reason=${encodeURIComponent(reason)}` : ""}`;
   return new Response(null, { status: 303, headers: { location: target, "cache-control": "no-store" } });
 }
 
