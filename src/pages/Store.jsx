@@ -145,7 +145,7 @@ export function EbookPage({ slug }) {
           </Reveal>
           <div className="detail-copy">
             <Reveal>
-              <span className="eyebrow">{ebook.category} · neverbasic diva</span>
+              <span className="eyebrow">{ebook.category} · unfair gain</span>
               <h1>{ebook.title}</h1>
               <p className="detail-sub">{ebook.subtitle}</p>
               <RatingInline ebook={ebook} />
@@ -887,7 +887,7 @@ export function OrderPage({ reference }) {
               <a
                 className="btn btn-ghost btn-sm"
                 href={`https://t.me/${String(site.settings.telegram).replace(/^@/, "")}?text=${encodeURIComponent(
-                  `Hi Neverbasic Diva, I need help with order ${order.ref}.`
+                  `Hi Unfair Gain, I need help with order ${order.ref}.`
                 )}`}
                 target="_blank"
                 rel="noreferrer"

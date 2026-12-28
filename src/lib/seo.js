@@ -114,7 +114,7 @@ function ebookSeo(ebook, brand, canonical, home) {
 
 export function seoForPath(pathname, site, overrides = {}) {
   const settings = (site && site.settings) || {};
-  const brand = settings.brand_name || "Neverbasic Diva";
+  const brand = settings.brand_name || "Unfair Gain";
   const tagline = settings.brand_tagline || "micro-ebooks on money, people and power";
   const ebooks = (site && site.ebooks) || [];
   // The design studio's hero block is the visible copy; hero_* settings are the

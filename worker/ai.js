@@ -286,8 +286,8 @@ export async function aiChat({
         authorization: `Bearer ${provider.apiKey}`,
       };
       if (provider.id === "openrouter") {
-        headers["HTTP-Referer"] = "https://neverbasicdiva.com";
-        headers["X-Title"] = "Neverbasic Diva Studio";
+        headers["HTTP-Referer"] = "https://unfairgain.com";
+        headers["X-Title"] = "Unfair Gain Studio";
       }
 
       let response;
@@ -462,7 +462,7 @@ export function parseJsonLoose(text) {
 
 const systemPrompt = (tone) =>
   [
-    "You are the copy chief for an independent micro-ebook store called Neverbasic Diva.",
+    "You are the copy chief for an independent micro-ebook store called Unfair Gain.",
     "You write like a sharp, warm friend who tells the truth — specific, human, confident, never cringe.",
     "Rules you never break:",
     "- No fake testimonials, fake credentials, fake scarcity numbers, income claims or guarantees.",
@@ -715,7 +715,7 @@ export function fallbackAnalysis({ ebook = {}, text = "", notes = "", currency =
     seoTitle,
     seoDescription,
     emailSubject: clipText(`New: ${title}`, 55),
-    emailBody: `Hi,\n\n${title} is live. ${clipText(subtitle, 110)}\n\n${trimWords(description, 45)}\n\nRead it here: {link}\n\n— Neverbasic Diva`,
+    emailBody: `Hi,\n\n${title} is live. ${clipText(subtitle, 110)}\n\n${trimWords(description, 45)}\n\nRead it here: {link}\n\n— Unfair Gain`,
     tags: Array.from(
       new Set([
         ...topics.slice(0, 4),
@@ -1418,7 +1418,7 @@ export async function assistantReply({ settings = {}, env = {}, messages = [], c
     .join("\n");
 
   const system = [
-    "You are the shop assistant for Neverbasic Diva, an ebook store.",
+    "You are the shop assistant for Unfair Gain, an ebook store.",
     "Answer in at most 90 words. Warm, direct, no hype, never invent discounts, refunds or delivery promises beyond the facts below.",
     "Return only the reply the customer will read — no word counts, no notes to yourself, no markdown headings.",
     "Facts: payment unlocks the PDF instantly on the order page; prices are one-time; orders are looked up at /track with reference + email; support is at /support; resell licences exist only if enabled.",

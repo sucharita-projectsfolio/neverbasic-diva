@@ -84,7 +84,7 @@ function heroCopy(settings) {
 function seoFor(path, data, origin, search) {
   const settings = (data && data.settings) || {};
   const hero = heroCopy(settings);
-  const brand = settings.brand_name || "Neverbasic Diva";
+  const brand = settings.brand_name || "Unfair Gain";
   const tagline = settings.brand_tagline || "micro-ebooks on money, people and power";
   const ebooks = (data && data.ebooks) || [];
   const posts = (data && data.posts) || [];

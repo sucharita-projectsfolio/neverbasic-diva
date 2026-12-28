@@ -69,7 +69,7 @@ export function startPayment(result, email) {
           order_id: result.orderId,
           amount: Math.round(Number(result.amountCharged || result.amount) * 100),
           currency: result.currency || "INR",
-          name: result.name || "Neverbasic Diva",
+          name: result.name || "Unfair Gain",
           description: result.description || result.itemTitle,
           prefill: result.prefill || { email },
           notes: { ref: result.ref },

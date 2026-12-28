@@ -1,4 +1,4 @@
-# Neverbasic Diva
+# Unfair Gain
 
 A complete, self-managed ebook store: premium micro-ebooks priced like a cup of chai, instant PDF delivery after payment, resell licences, and an admin studio that controls everything — content, pricing, payments, orders, support, refunds and resellers — without touching code.
 

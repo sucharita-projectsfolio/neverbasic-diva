@@ -6,7 +6,7 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "description": "Neverbasic Diva — premium micro-ebooks, resell rights, and a fully self-managed admin panel.",
+  "description": "Unfair Gain — premium micro-ebooks, resell rights, and a fully self-managed admin panel.",
   "scripts": {
     "build": "node scripts/guard-content.mjs && node scripts/build.mjs",
     "guard": "node scripts/guard-content.mjs",

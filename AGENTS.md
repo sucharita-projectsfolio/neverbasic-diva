@@ -1,6 +1,6 @@
 # AGENTS.md — read this before changing anything
 
-This repository is the Neverbasic Diva ebook store. The live shop is not the
+This repository is the Unfair Gain ebook store. The live shop is not the
 repository: products, prices, hero copy, reviews, orders and uploaded images live
 in the database and in file storage (Cloudflare D1 + R2, or Netlify Database +
 Blobs). A code deploy must never be used to edit or reset that content.

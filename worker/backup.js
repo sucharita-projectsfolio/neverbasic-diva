@@ -425,7 +425,7 @@ async function restoreAssets(env, assets) {
 
 export async function restoreSnapshot(env, snapshot, { includeLedger = true } = {}) {
   if (!snapshot || typeof snapshot !== "object" || !snapshot.tables) {
-    throw new Error("That file is not a Neverbasic Diva backup.");
+    throw new Error("That file is not an Unfair Gain backup.");
   }
   if (snapshot.app && snapshot.app !== "neverbasic-diva") {
     throw new Error("That backup belongs to a different site.");

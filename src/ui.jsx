@@ -205,7 +205,7 @@ export function Cover({ ebook, className = "", lazy = true }) {
   if (!src || broken) {
     return (
       <div className={cx("cover cover-fallback", className)}>
-        <span>{ebook?.title || "Neverbasic Diva"}</span>
+        <span>{ebook?.title || "Unfair Gain"}</span>
       </div>
     );
   }

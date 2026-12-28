@@ -249,7 +249,7 @@ CREATE INDEX IF NOT EXISTS idx_customer_sessions ON customer_sessions(customer_i
 `;
 
 export const DEFAULT_SETTINGS = {
-  brand_name: "Neverbasic Diva",
+  brand_name: "Unfair Gain",
   brand_tagline: "The knowledge nobody hands you for free.",
   instagram: "neverbasic_diva",
   support_email: "connectgridx@gmail.com",
@@ -279,13 +279,13 @@ export const DEFAULT_SETTINGS = {
   refund_policy:
     "If an ebook does not land for you, ask and we will make it right — first by sending material matched to what you actually wanted, then by a 100% refund if it still isn't it. Requests are opened within 3 days of purchase.",
   terms:
-    "All ebooks are original work by Neverbasic Diva. A purchase grants you a personal, single-user licence to read and apply the material. Files are watermarked to your order. Sharing, uploading or reselling without a resell licence is a breach of this licence.",
+    "All ebooks are original work by Unfair Gain. A purchase grants you a personal, single-user licence to read and apply the material. Files are watermarked to your order. Sharing, uploading or reselling without a resell licence is a breach of this licence.",
   license_terms:
     "Personal licence: read, re-read, apply. You may quote short excerpts with credit. You may not resell, bundle, translate or distribute the file. Resell licence (₹399 / one year): you may sell the ebooks to your own audience and keep the revenue, but you may not claim authorship, alter the brand, or share the source files publicly.",
   privacy:
     "We store only what an order needs: your name, email, phone, order reference and payment status. Your data is never sold. Payment details are handled entirely by PayU — we never see or store your card, UPI PIN or bank credentials.",
   about:
-    "Neverbasic Diva is a small, deliberately sharp library for women who want the unspoken version. No fluff, no 300-page padding — just the frameworks that actually move money, rooms and self-respect.",
+    "Unfair Gain is a small, deliberately sharp library for women who want the unspoken version. No fluff, no 300-page padding — just the frameworks that actually move money, rooms and self-respect.",
   faqs: JSON.stringify([
     {
       q: "How do I get the ebook after paying?",
@@ -419,6 +419,10 @@ export const MIGRATION_ALTERS = [
   // placeholder address (or nothing) gets the live one; a deliberately changed
   // address is left alone.
   "UPDATE settings SET value = 'connectgridx@gmail.com' WHERE key = 'support_email' AND (value = '' OR value = 'hello@neverbasicdiva.com')",
+  // Brand rename: Neverbasic Diva -> Unfair Gain. Conditional so it only touches
+  // rows that still carry the old brand and an admin-edited value is left alone.
+  "UPDATE settings SET value = 'Unfair Gain' WHERE key = 'brand_name' AND value = 'Neverbasic Diva'",
+  "UPDATE settings SET value = REPLACE(value, 'Neverbasic Diva', 'Unfair Gain') WHERE key IN ('terms', 'about') AND value LIKE '%Neverbasic Diva%'",
   "INSERT INTO settings (key, value) SELECT 'telegram', 'Nadia_valentina9' WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key = 'telegram')",
   "INSERT INTO settings (key, value) SELECT 'telegram_note', 'Fastest replies. Open the chat and your message is already written — just hit send.' WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key = 'telegram_note')",
 ];
