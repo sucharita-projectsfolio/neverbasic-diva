@@ -1,4 +1,4 @@
-// Neverbasic Diva — API worker.
+// Unfair Gain — API worker.
 // Public storefront API + admin panel API, backed by D1 and R2.
 import { ensureReady, getSettings, setSetting, logEvent, createAdmin, DEFAULT_SETTINGS } from "./db.js";
 import * as U from "./util.js";
@@ -680,7 +680,7 @@ async function deliverOrderEmail(env, order) {
       /* a missing attachment must not stop the email or the order */
     }
   }
-  const receipt = receiptPdf({ settings, order, meta, amountLabel, brand: settings.brand_name || "Neverbasic Diva" });
+  const receipt = receiptPdf({ settings, order, meta, amountLabel, brand: settings.brand_name || "Unfair Gain" });
   attachments.push({ filename: `receipt-${order.ref}.pdf`, content: bytesToBase64(receipt) });
 
   if (!config.ready) {
@@ -698,7 +698,7 @@ async function deliverOrderEmail(env, order) {
         downloadUrl: orderUrl,
         receiptUrl,
         amountLabel,
-        brand: settings.brand_name || "Neverbasic Diva",
+        brand: settings.brand_name || "Unfair Gain",
       }),
       attachments,
     });
@@ -797,12 +797,12 @@ async function deliverDownload(env, token, url) {
   if (!fileKey || fileKey.startsWith("demo:")) {
     body = U.demoPdf(
       ebook ? ebook.title : order.item_title,
-      "Neverbasic Diva · preview copy",
+      "Unfair Gain · preview copy",
       [
         "This is a preview placeholder shipped with your store so the delivery flow can be tested end to end.",
         "Admin: sign in to /admin, open Ebooks, edit this ebook and upload your real PDF. The moment it is uploaded, every paid buyer downloads that file instead.",
         "Your order access is permanent on your order page — buyers can come back to /track any time with their reference and email.",
-        "Neverbasic Diva · neverbasic_diva",
+        "Unfair Gain",
       ]
     );
   } else {
@@ -879,7 +879,7 @@ async function notifyOwner(env, request, { kind, subject, name, email, orderRef 
       html: supportEmailHtml({
         ticket: { ref, subject, name, email, order_ref: orderRef, message },
         url: `${origin}/admin`,
-        brand: settings.brand_name || "Neverbasic Diva",
+        brand: settings.brand_name || "Unfair Gain",
       }),
     });
   } catch (error) {
@@ -1055,7 +1055,7 @@ async function resellerDownload(env, code, url) {
   if (!ebook.file_key || ebook.file_key.startsWith("demo:") || !env.FILES) {
     const placeholder = U.demoPdf(
       ebook.title,
-      "Neverbasic Diva · resell copy preview",
+      "Unfair Gain · resell copy preview",
       ["Admin: upload the real PDF from Ebooks & PDFs to replace this preview for buyers and resellers."]
     );
     return new Response(placeholder, {
@@ -1159,7 +1159,7 @@ async function handleAdmin(request, env, url, admin) {
 
   if (path === "/backup/export" && method === "GET") {
     const backup = await exportBackup(env);
-    const name = `neverbasic-diva-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const name = `unfair-gain-backup-${new Date().toISOString().slice(0, 10)}.json`;
     await audit(db, admin, "backup_exported", `${Object.values(backup.counts).reduce((a, b) => a + b, 0)} rows, ${Object.keys(backup.assets || {}).length} images`, request);
     return new Response(JSON.stringify(backup), {
       headers: {
@@ -1176,7 +1176,7 @@ async function handleAdmin(request, env, url, admin) {
     return new Response(JSON.stringify(entry), {
       headers: {
         "content-type": "application/json; charset=utf-8",
-        "content-disposition": `attachment; filename="neverbasic-diva-auto-${String(entry.created_at || "").slice(0, 10)}.json"`,
+        "content-disposition": `attachment; filename="unfair-gain-auto-${String(entry.created_at || "").slice(0, 10)}.json"`,
         "cache-control": "no-store",
       },
     });
@@ -1188,7 +1188,7 @@ async function handleAdmin(request, env, url, admin) {
     return new Response(JSON.stringify(entry), {
       headers: {
         "content-type": "application/json; charset=utf-8",
-        "content-disposition": `attachment; filename="neverbasic-diva-before-restore-${String(entry.created_at || "").slice(0, 10)}.json"`,
+        "content-disposition": `attachment; filename="unfair-gain-before-restore-${String(entry.created_at || "").slice(0, 10)}.json"`,
         "cache-control": "no-store",
       },
     });
@@ -1521,12 +1521,12 @@ async function handleAdmin(request, env, url, admin) {
           const origin = settings.site_url || new URL(request.url).origin;
           await sendMail(config, {
             to: email,
-            subject: `About your order ${order.ref} · ${settings.brand_name || "Neverbasic Diva"}`,
+            subject: `About your order ${order.ref} · ${settings.brand_name || "Unfair Gain"}`,
             html: replyEmailHtml({
               ticket,
               body: text,
               url: `${origin}/support?ticket=${encodeURIComponent(ticket.ref)}&email=${encodeURIComponent(email)}`,
-              brand: settings.brand_name || "Neverbasic Diva",
+              brand: settings.brand_name || "Unfair Gain",
               settings,
             }),
           });
@@ -1598,12 +1598,12 @@ async function handleAdmin(request, env, url, admin) {
         const origin = settings.site_url || new URL(request.url).origin;
         await sendMail(config, {
           to: ticket.email,
-          subject: `Your reply · ${ref} · ${settings.brand_name || "Neverbasic Diva"}`,
+          subject: `Your reply · ${ref} · ${settings.brand_name || "Unfair Gain"}`,
           html: replyEmailHtml({
             ticket,
             body: text,
             url: `${origin}/support?ticket=${encodeURIComponent(ref)}&email=${encodeURIComponent(ticket.email)}`,
-            brand: settings.brand_name || "Neverbasic Diva",
+            brand: settings.brand_name || "Unfair Gain",
             settings,
           }),
         });
@@ -1735,7 +1735,7 @@ async function handleAdmin(request, env, url, admin) {
     return new Response(lines.join("\n"), {
       headers: {
         "content-type": "text/csv; charset=utf-8",
-        "content-disposition": `attachment; filename="neverbasic-diva-orders-${new Date().toISOString().slice(0, 10)}.csv"`,
+        "content-disposition": `attachment; filename="unfair-gain-orders-${new Date().toISOString().slice(0, 10)}.csv"`,
         "cache-control": "no-store",
       },
     });
@@ -1987,7 +1987,7 @@ async function orderReceipt(env, ref, url) {
   const settings = await getSettings(db);
   const meta = safeJson(order.meta, {});
   const amountLabel = formatMoney(Number(order.amount_charged) || Number(order.amount) || 0, order.currency || "INR");
-  const body = receiptPdf({ settings, order, meta, amountLabel, brand: settings.brand_name || "Neverbasic Diva" });
+  const body = receiptPdf({ settings, order, meta, amountLabel, brand: settings.brand_name || "Unfair Gain" });
   return new Response(body, {
     headers: {
       "content-type": "application/pdf",

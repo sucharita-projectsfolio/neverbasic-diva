@@ -772,7 +772,7 @@ function Assistant() {
         <div className="assistant-panel">
           <div className="assistant-head">
             <div>
-              <strong>Diva assistant</strong>
+              <strong>Unfair Gain assistant</strong>
               <small>answers from the catalogue</small>
             </div>
             <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close assistant">

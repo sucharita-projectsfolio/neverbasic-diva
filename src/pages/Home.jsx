@@ -8,7 +8,7 @@ export default function Home() {
   const kit = readKit(site);
   const settings = site?.settings || {};
   const tokens = {
-    brand: settings.brand_name || "Neverbasic Diva",
+    brand: settings.brand_name || "Unfair Gain",
     insta: settings.instagram || "neverbasic_diva",
     price: Number(settings.resell_price) || 399,
     count: (site?.ebooks || []).length,

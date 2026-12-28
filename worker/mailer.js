@@ -9,7 +9,7 @@ const MAX_ATTACHMENT_BYTES = 7 * 1024 * 1024;
 
 export function mailConfig(settings = {}, env = {}) {
   const key = String(settings.resend_api_key || env.RESEND_API_KEY || "").trim();
-  const from = String(settings.mail_from || env.MAIL_FROM || "Neverbasic Diva <onboarding@resend.dev>").trim();
+  const from = String(settings.mail_from || env.MAIL_FROM || "Unfair Gain <onboarding@resend.dev>").trim();
   return { key, from, ready: Boolean(key) };
 }
 

@@ -246,7 +246,7 @@ async function paypalOrder(settings, order, origin) {
         },
       ],
       application_context: {
-        brand_name: String(settings.brand_name || settings.brand_tagline || "Neverbasic Diva").slice(0, 120),
+        brand_name: String(settings.brand_name || settings.brand_tagline || "Unfair Gain").slice(0, 120),
         user_action: "PAY_NOW",
         shipping_preference: "NO_SHIPPING",
         return_url: `${origin}/api/paypal/return?ref=${encodeURIComponent(order.ref)}`,
@@ -414,7 +414,7 @@ export async function initiatePayment(env, settings, order, origin, requestedMet
         key: settings.razorpay_key_id,
         orderId: created.id,
         gatewayOrderId: created.id,
-        name: String(settings.brand_name || "Neverbasic Diva").slice(0, 60),
+        name: String(settings.brand_name || "Unfair Gain").slice(0, 60),
         description: String(order.item_title || "Ebook").slice(0, 100),
         prefill: { name: order.name, email: order.email, contact: order.phone },
       };

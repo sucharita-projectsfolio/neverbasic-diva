@@ -135,7 +135,7 @@ function AccessScreen({ mode, onDone }) {
   return (
     <div className="access-page">
       <div className="access-art">
-        <div className="access-brand">✿ neverbasic diva</div>
+        <div className="access-brand">✿ unfair gain</div>
         <h1>
           Your studio. <em>Your rules.</em>
         </h1>
@@ -222,7 +222,7 @@ function AdminShell({ data, reload, onLogout }) {
         <div className="admin-brand">
           <span className="admin-brand-mark">✿</span>
           <div>
-            <strong>neverbasic diva</strong>
+            <strong>unfair gain</strong>
             <small>studio</small>
           </div>
         </div>
@@ -1244,7 +1244,7 @@ function Payments({ settings, reload }) {
             <Input value={draft.payment_link} onChange={(event) => setDraft({ ...draft, payment_link: event.target.value })} placeholder="https://…" />
           </Field>
           <Field label="UPI ID" hint="Shown on the order page so buyers can pay directly.">
-            <Input value={draft.upi_id} onChange={(event) => setDraft({ ...draft, upi_id: event.target.value })} placeholder="neverbasicdiva@upi" />
+            <Input value={draft.upi_id} onChange={(event) => setDraft({ ...draft, upi_id: event.target.value })} placeholder="unfairgain@upi" />
           </Field>
         </div>
         <Field label="Instructions shown after order creation">
@@ -1360,7 +1360,7 @@ function Payments({ settings, reload }) {
           label="Detect the buyer's country automatically"
           hint="A US visitor sees USD, the UK sees GBP, India sees INR. Buyers can still switch currency at checkout."
         />
-        <Field label="Site URL" hint="Used for links inside emailed receipts, e.g. https://neverbasicdiva.netlify.app">
+        <Field label="Site URL" hint="Used for links inside emailed receipts, e.g. https://unfairgain.netlify.app">
           <Input
             value={draft.site_url}
             onChange={(event) => setDraft({ ...draft, site_url: event.target.value.trim() })}
@@ -1425,7 +1425,7 @@ function Payments({ settings, reload }) {
             <Input
               value={draft.mail_from}
               onChange={(event) => setDraft({ ...draft, mail_from: event.target.value })}
-              placeholder="Neverbasic Diva <orders@yourdomain.com>"
+              placeholder="Unfair Gain <orders@yourdomain.com>"
             />
           </Field>
         </div>

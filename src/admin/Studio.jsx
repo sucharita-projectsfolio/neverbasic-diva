@@ -620,7 +620,7 @@ function AdvancedTab({ theme, setTheme, blocks, content, colors }) {
     const blob = new Blob([JSON.stringify({ blocks, content, theme, colors }, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "neverbasic-diva-layout.json";
+    link.download = "unfair-gain-layout.json";
     link.click();
     URL.revokeObjectURL(link.href);
   }

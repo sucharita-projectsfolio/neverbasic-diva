@@ -62,7 +62,7 @@ export default function Ebook3D({ ebook, price, note, badge, href }) {
 
   if (!ebook) return null;
   const cover = ebook.cover || "";
-  const title = ebook.title || "Neverbasic Diva";
+  const title = ebook.title || "Unfair Gain";
   // href={null} renders the book as a plain object (used on the product page,
   // where the whole grid is already inside its own navigation).
   const to = href === null ? "" : href || `/ebooks/${ebook.slug || ""}`;
@@ -99,7 +99,7 @@ export default function Ebook3D({ ebook, price, note, badge, href }) {
               <img src={cover} alt="" width="600" height="800" loading="eager" decoding="async" onError={() => setBrokenCover(true)} />
             ) : (
               <span className="book3d-cover-fallback">
-                <small>neverbasic diva</small>
+                <small>unfair gain</small>
                 <strong>{title}</strong>
               </span>
             )}

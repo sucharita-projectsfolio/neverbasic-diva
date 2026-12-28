@@ -25,7 +25,7 @@ export function SupportPage() {
   const settings = site.settings;
   const telegram = String(settings.telegram || "").replace(/^@/, "");
   const telegramUrl = telegram
-    ? `https://t.me/${telegram}?text=${encodeURIComponent("Hi Neverbasic Diva, I am a customer and I need help with my order.")}`
+    ? `https://t.me/${telegram}?text=${encodeURIComponent("Hi Unfair Gain, I am a customer and I need help with my order.")}`
     : "";
   const [mode, setMode] = useState("new");
   const [form, setForm] = useState({ name: "", email: "", orderRef: "", subject: "Help with my order", message: "" });
@@ -218,7 +218,7 @@ export function SupportPage() {
               <div className="messages">
                 {ticket.messages.map((message, index) => (
                   <div key={index} className={`message ${message.author === "admin" ? "from-admin" : "from-customer"}`}>
-                    <span className="message-author">{message.author === "admin" ? "Neverbasic Diva" : "You"}</span>
+                    <span className="message-author">{message.author === "admin" ? "Unfair Gain" : "You"}</span>
                     <p>{message.body}</p>
                     <small>{prettyDateTime(message.created_at)}</small>
                   </div>
@@ -530,7 +530,7 @@ export function PoliciesPage() {
               <>
                 {" · "}
                 <a
-                  href={`https://t.me/${String(s.telegram).replace(/^@/, "")}?text=${encodeURIComponent("Hi Neverbasic Diva, I need help with my order.")}`}
+                  href={`https://t.me/${String(s.telegram).replace(/^@/, "")}?text=${encodeURIComponent("Hi Unfair Gain, I need help with my order.")}`}
                   target="_blank"
                   rel="noreferrer"
                 >

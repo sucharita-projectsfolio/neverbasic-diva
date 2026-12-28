@@ -496,7 +496,7 @@ export default function AccountPage() {
                         <summary>{ticket.messages.length} message{ticket.messages.length === 1 ? "" : "s"} · read the thread</summary>
                         {ticket.messages.map((message, index) => (
                           <div key={`${ticket.ref}-${index}`} className={`account-message ${message.author === "admin" ? "from-team" : "from-you"}`}>
-                            <strong>{message.author === "admin" ? "Neverbasic Diva" : "You"}</strong>
+                            <strong>{message.author === "admin" ? "Unfair Gain" : "You"}</strong>
                             <p>{message.body}</p>
                             <small>{prettyDateTime(message.created_at)}</small>
                           </div>

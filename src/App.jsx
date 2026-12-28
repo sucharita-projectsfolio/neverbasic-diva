@@ -66,7 +66,7 @@ function Nav() {
   const features = site?.features || {};
   const wishlist = useWishlist();
   const { content, theme } = useMemo(() => readKit(site), [site]);
-  const brand = settings.brand_name || "Neverbasic Diva";
+  const brand = settings.brand_name || "Unfair Gain";
   const tokens = { brand, insta: settings.instagram || "neverbasic_diva", price: Number(settings.resell_price) || 399 };
 
   useEffect(() => {
@@ -179,7 +179,7 @@ function Footer() {
             <span className="brand-mark" aria-hidden="true">
               ✿
             </span>
-            <span className="brand-word">{(settings.brand_name || "Neverbasic Diva").toLowerCase()}</span>
+            <span className="brand-word">{(settings.brand_name || "Unfair Gain").toLowerCase()}</span>
           </div>
           <p>{settings.brand_tagline}</p>
           <a className="insta-link" href={`https://instagram.com/${insta}`} target="_blank" rel="noreferrer">
@@ -202,7 +202,7 @@ function Footer() {
           <a href={`mailto:${settings.support_email || ""}`}>{content.footer_link_email}</a>
           {settings.telegram ? (
             <a
-              href={`https://t.me/${String(settings.telegram).replace(/^@/, "")}?text=${encodeURIComponent("Hi Neverbasic Diva, I need help with my order.")}`}
+              href={`https://t.me/${String(settings.telegram).replace(/^@/, "")}?text=${encodeURIComponent("Hi Unfair Gain, I need help with my order.")}`}
               target="_blank"
               rel="noreferrer"
             >
@@ -222,7 +222,7 @@ function Footer() {
       <NewsletterInline />
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} {settings.brand_name || "Neverbasic Diva"}. {content.footer_rights}
+          © {new Date().getFullYear()} {settings.brand_name || "Unfair Gain"}. {content.footer_rights}
         </span>
         <span className="footer-fine">{content.footer_fine}</span>
       </div>
