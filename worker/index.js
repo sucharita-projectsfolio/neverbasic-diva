@@ -126,7 +126,11 @@ function guardRequest(request, url) {
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") return null;
   if (CROSS_SITE_CALLBACKS.includes(url.pathname)) return null;
   const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return U.bad("Cross-origin request blocked.", 403);
+  // Accept the request's own origin, including the public origin when the API
+  // is reached through a proxy (for example the Vercel storefront rewrite).
+  if (origin && origin !== url.origin && origin !== U.originOf(request)) {
+    return U.bad("Cross-origin request blocked.", 403);
+  }
   const contentType = request.headers.get("content-type") || "";
   if (url.pathname.startsWith("/api/") && !contentType.includes("application/json") && !contentType.includes("multipart/form-data")) {
     // Empty body POSTs (logout) are fine; anything else must be JSON or a form upload.

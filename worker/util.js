@@ -84,7 +84,11 @@ export function money(amount) {
 
 export function originOf(request) {
   const url = new URL(request.url);
-  return `${url.protocol}//${url.host}`;
+  // Behind a proxy (Vercel rewrites, Netlify edge) the public origin is in the
+  // forwarded headers; direct requests fall back to the request URL.
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host).split(",")[0].trim();
+  const proto = (request.headers.get("x-forwarded-proto") || url.protocol.replace(":", "") || "https").split(",")[0].trim();
+  return `${proto}://${host}`;
 }
 
 export function avatarFor(name = "") {

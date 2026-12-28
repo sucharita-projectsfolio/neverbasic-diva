@@ -237,6 +237,18 @@ The new growth/AI tables ship as
 the migration `20261121160000_add_growth_and_ai_tables.sql` and are applied automatically
 on deploy. Existing ebooks, orders and settings are left untouched.
 
+### Vercel (storefront + API proxy)
+
+`vercel.json` builds the SPA into `dist/client` and serves static files from Vercel. Every
+other path, including `/api/*`, `/robots.txt` and `/sitemap.xml`, is rewritten to the live
+Netlify deployment (`https://neverbasicdiva.netlify.app`), so the Vercel site uses the same
+Netlify Database, Blobs files, admin panel and orders. Keep the Netlify site online for the
+Vercel deployment to work; if the Netlify site is renamed, update the two rewrite
+destinations in `vercel.json`.
+
+Uploads larger than 4.5 MB through the Vercel URL (admin PDFs, backup restore) hit
+Vercel's proxy body limit — use the Netlify admin page for those uploads.
+
 ### Netlify environment variables
 
 Everything can be configured in the admin panel, but if you prefer environment variables
