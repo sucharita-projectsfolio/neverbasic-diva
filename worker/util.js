@@ -82,10 +82,25 @@ export function money(amount) {
   return "₹" + Number(amount || 0).toLocaleString("en-IN");
 }
 
-export function originOf(request) {
+// Official storefront origins: this deployment plus the Vercel storefront that
+// proxies /api/* here. Extra origins can be added with ALLOWED_ORIGINS (comma-separated).
+const PUBLIC_ORIGINS = ["https://unfairgain.vercel.app"];
+
+export function allowedOrigins(request, env) {
   const url = new URL(request.url);
-  // Behind a proxy (Vercel rewrites, Netlify edge) the public origin is in the
-  // forwarded headers; direct requests fall back to the request URL.
+  const list = new Set([url.origin]);
+  for (const origin of PUBLIC_ORIGINS) list.add(origin);
+  for (const origin of String((env && env.ALLOWED_ORIGINS) || "").split(",")) {
+    const value = origin.trim().replace(/\/+$/, "");
+    if (value) list.add(value);
+  }
+  return list;
+}
+
+export function originOf(request, env) {
+  const url = new URL(request.url);
+  const origin = (request.headers.get("origin") || "").trim();
+  if (origin && allowedOrigins(request, env).has(origin)) return origin;
   const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host).split(",")[0].trim();
   const proto = (request.headers.get("x-forwarded-proto") || url.protocol.replace(":", "") || "https").split(",")[0].trim();
   return `${proto}://${host}`;
